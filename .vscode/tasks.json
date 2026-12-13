@@ -1,0 +1,7 @@
+{
+  "version": "2.0.0",
+  "tasks": [
+    { "label": "build", "type": "shell", "command": "node build.js", "problemMatcher": [] },
+    { "label": "Kurulum dosyası (.exe) üret", "type": "shell", "command": "npm run dist", "problemMatcher": [] }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "name": "kudici-teklif",
+  "productName": "Kudici Teklif",
+  "version": "1.1.0",
+  "description": "Kudici Prekast fiyat teklifi programı",
+  "author": "Kudici Prekast",
+  "main": "app/main.js",
+  "scripts": {
+    "build": "node build.js",
+    "start": "node build.js && electron .",
+    "dist": "node build.js && electron-builder --win nsis --x64 && node build.js kurulum-tasi"
+  },
+  "devDependencies": {
+    "electron": "33.4.11",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "com.kudiciprekast.teklif",
+    "productName": "Kudici Teklif",
+    "files": [
+      "app/**/*",
+      "package.json"
+    ],
+    "directories": {
+      "output": "dist",
+      "buildResources": "build"
+    },
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.ico"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": "always",
+      "createStartMenuShortcut": true,
+      "shortcutName": "Kudici Teklif",
+      "installerIcon": "build/icon.ico",
+      "uninstallerIcon": "build/icon.ico",
+      "runAfterFinish": true,
+      "artifactName": "Kurulum.exe"
+    }
+  },
+  "allowScripts": {
+    "electron@33.4.11": true,
+    "electron-winstaller@5.4.0": true
+  }
+}
