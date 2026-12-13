@@ -120,7 +120,7 @@ function vEditor(m){if(!ED)ED={q:newQuote(),dirty:false,v:'e'};const q=ED.q,c=cf
   <div class="tots" id="tots" style="margin-top:14px"></div></div>
  <details class="card" ${q.clauses?.length?'':''}><summary>Sözleşme maddeleri <span class="pill" id="clCount">${(q.clauses||[]).length}</span></summary><div id="clauses"></div></details>
  <details class="card"><summary>Notlar ve görünüm</summary><label>Teklif notu (belgede görünür)<textarea data-k="notes" rows="3">${esc(q.notes||'')}</textarea></label>
-  <div class="g2" style="margin-top:12px">${[['img','Ürün görselleri'],['qr','QR kodlar (web, sosyal medya)'],['bank','Banka bilgileri'],['sig','İmza / kaşe alanı'],['words','Tutarı yazıyla yaz'],['disc','İskonto sütunu'],['clauses','Sözleşme maddeleri'],['alt','TL karşılığını göster (dövizli)']].map(([k,n])=>`<label class="ck"><input type="checkbox" data-sh="${k}" ${({...c.show,...q.show})[k]?'checked':''}>${n}</label>`).join('')}</div></details>
+  <div class="g2" style="margin-top:12px">${[['img','Ürün görselleri'],['qr','QR kodlar (web, sosyal medya)'],['sig','İmza / kaşe alanı'],['words','Tutarı yazıyla yaz'],['disc','İskonto sütunu'],['clauses','Sözleşme maddeleri'],['alt','TL karşılığını göster (dövizli)']].map(([k,n])=>`<label class="ck"><input type="checkbox" data-sh="${k}" ${({...c.show,...q.show})[k]?'checked':''}>${n}</label>`).join('')}</div></details>
  </div><div class="pvcol"><div class="pvbox" id="pvbox"><div class="pvin" id="pvin"></div></div></div></div>`;
  drawItems();drawTotals();drawClauses();drawPV();
  const f=$('.ed .form');

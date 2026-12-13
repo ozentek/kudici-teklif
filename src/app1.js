@@ -193,7 +193,7 @@ const stPill=id=>`<span class="pill st-${esc(id)}">${esc(stName(id))}</span>`;
 
 // ---------- A4 belge ----------
 function itemImg(it){const p=getP(it.pid);const v=p?.variants?.[it.vi];return imgSrc(v?.img||it.img||p?.img||'')}
-function docHTML(q){const c=cfg(),l=q.lang||'tr',T=L[l],sh={...c.show,...(q.show||{})},t=calc(q),cur=q.cur,M=v=>money(v,cur,l);
+function docHTML(q){const c=cfg(),l=q.lang||'tr',T=L[l],sh={...c.show,...(q.show||{}),bank:true},t=calc(q),cur=q.cur,M=v=>money(v,cur,l);
  const cu=q.cust||{},co=c.company,items=q.items||[];
  const anyDisc=sh.disc&&items.some(i=>i.type==='item'&&num(i.disc)>0);const showImg=sh.img;
  const cols=3+(showImg?1:0)+(anyDisc?1:0)+2;
