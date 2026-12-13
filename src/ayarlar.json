@@ -1,0 +1,395 @@
+{
+ "company": {
+  "name": "KUDİCİ PREKAST",
+  "legal": "ÖZENTEK MÜHENDİSLİK VE DANIŞMANLIK L.T.D. Ş.T.İ.",
+  "address": "İstanbul, Türkiye",
+  "phone": "0 (543) 683 83 61",
+  "email": "bilgi@ozentek.com.tr",
+  "web": "https://www.kudiciprekast.com/",
+  "taxOffice": "YAKACIK",
+  "taxNo": "6870575209",
+  "slogan": {
+   "tr": "Doğru Tercih",
+   "en": "The Right Choice"
+  }
+ },
+ "logo": "",
+ "stamp": "",
+ "docColor": "#24382c",
+ "prefix": "KP",
+ "validityDays": 15,
+ "vat": 20,
+ "lang": "tr",
+ "cur": "TRY",
+ "preparedBy": "",
+ "rates": {
+  "USD": 51.1,
+  "EUR": 55.76,
+  "GBP": 64
+ },
+ "ratesDate": "2026-12-10",
+ "delivery": {
+  "tr": "Sipariş onayından itibaren 15–20 iş günü",
+  "en": "15–20 working days from order confirmation"
+ },
+ "payment": {
+  "tr": "%50 avans, %50 sevkiyat öncesi",
+  "en": "50% advance, 50% before dispatch"
+ },
+ "incoterm": "",
+ "footer": {
+  "tr": "Teklifimizi değerlendirdiğiniz için teşekkür ederiz.",
+  "en": "Thank you for considering our offer."
+ },
+ "banks": [
+  {
+   "bank": "HALKBANK",
+   "holder": "ÖZENTEK MÜHENDİSLİK VE DANIŞMANLIK LİMİTED ŞİRKETİ",
+   "iban": "TR61 0001 2001 3580 0010 1012 60",
+   "cur": "TRY"
+  }
+ ],
+ "socials": [
+  {
+   "type": "web",
+   "val": "https://www.kudiciprekast.com/",
+   "on": true
+  },
+  {
+   "type": "whatsapp",
+   "val": "905436838361",
+   "on": true
+  },
+  {
+   "type": "instagram",
+   "val": "kudiciprekast",
+   "on": true
+  },
+  {
+   "type": "email",
+   "val": "kudiciprekast@gmail.com",
+   "on": true
+  },
+  {
+   "type": "maps",
+   "val": "",
+   "on": false
+  }
+ ],
+ "colors": [
+  {
+   "id": "R01",
+   "tr": "Doğal Beton",
+   "en": "Natural Concrete",
+   "hex": "#a09b95"
+  },
+  {
+   "id": "R02",
+   "tr": "Açık Gri",
+   "en": "Light Grey",
+   "hex": "#c3c3c3"
+  },
+  {
+   "id": "R03",
+   "tr": "Antrasit",
+   "en": "Anthracite",
+   "hex": "#5d5d5f"
+  },
+  {
+   "id": "R04",
+   "tr": "Krem",
+   "en": "Cream",
+   "hex": "#f4e9d9"
+  },
+  {
+   "id": "R05",
+   "tr": "Orta Gri",
+   "en": "Medium Grey",
+   "hex": "#8d8a86"
+  },
+  {
+   "id": "R06",
+   "tr": "Koyu Gri",
+   "en": "Dark Grey",
+   "hex": "#575758"
+  },
+  {
+   "id": "R07",
+   "tr": "Kırık Beyaz",
+   "en": "Off White",
+   "hex": "#eeeae0"
+  },
+  {
+   "id": "R08",
+   "tr": "Kum Beji",
+   "en": "Sand Beige",
+   "hex": "#ceb79b"
+  },
+  {
+   "id": "S01",
+   "tr": "Siyah",
+   "en": "Black",
+   "hex": "#222222"
+  },
+  {
+   "id": "S02",
+   "tr": "Beyaz",
+   "en": "White",
+   "hex": "#f6f5f1"
+  },
+  {
+   "id": "T01",
+   "tr": "Terrazzo Gri",
+   "en": "Terrazzo Grey",
+   "hex": "#838383"
+  },
+  {
+   "id": "T02",
+   "tr": "Terrazzo Krem",
+   "en": "Terrazzo Cream",
+   "hex": "#e1d8c8"
+  },
+  {
+   "id": "T03",
+   "tr": "Terrazzo Turuncu",
+   "en": "Terrazzo Orange",
+   "hex": "#ba6d5b"
+  },
+  {
+   "id": "T04",
+   "tr": "Terrazzo Yeşil",
+   "en": "Terrazzo Green",
+   "hex": "#5b6e47"
+  },
+  {
+   "id": "T05",
+   "tr": "Terrazzo Beyaz",
+   "en": "Terrazzo White",
+   "hex": "#dddcd8"
+  },
+  {
+   "id": "T06",
+   "tr": "Terrazzo Antrasit",
+   "en": "Terrazzo Anthracite",
+   "hex": "#434240"
+  },
+  {
+   "id": "T07",
+   "tr": "Terrazzo Kiremit",
+   "en": "Terrazzo Terracotta",
+   "hex": "#905949"
+  },
+  {
+   "id": "OZ",
+   "tr": "Özel Renk (RAL)",
+   "en": "Custom Colour (RAL)",
+   "hex": "#ffffff"
+  }
+ ],
+ "cats": [
+  {
+   "id": "saksi",
+   "tr": "Saksılar",
+   "en": "Planters"
+  },
+  {
+   "id": "atesc",
+   "tr": "Bioethanol Ateş Çukurları",
+   "en": "Bioethanol Fire Pits"
+  },
+  {
+   "id": "masaustu",
+   "tr": "Masaüstü Koleksiyonu",
+   "en": "Tabletop Collection"
+  },
+  {
+   "id": "mobilya",
+   "tr": "Beton Mobilya",
+   "en": "Concrete Furniture"
+  },
+  {
+   "id": "aksesuar",
+   "tr": "Aksesuar",
+   "en": "Accessories"
+  },
+  {
+   "id": "ozel",
+   "tr": "Özel Üretim",
+   "en": "Custom Production"
+  }
+ ],
+ "clauses": [
+  {
+   "id": "c01",
+   "on": 1,
+   "tr": "Bu teklif, düzenlenme tarihinden itibaren üzerinde belirtilen geçerlilik tarihine kadar geçerlidir. Süre sonunda fiyatlar yeniden değerlendirilir.",
+   "en": "This quotation is valid until the validity date stated above. Prices will be reviewed after this date."
+  },
+  {
+   "id": "c02",
+   "on": 1,
+   "tr": "Fiyatlara KDV dahil değildir; KDV ayrıca gösterilmiştir. Yurt dışı satışlarda KDV uygulanmaz.",
+   "en": "Prices exclude VAT; VAT is shown separately. VAT does not apply to export sales."
+  },
+  {
+   "id": "c03",
+   "on": 1,
+   "tr": "Sipariş; işbu teklifin müşteri tarafından imzalanıp kaşelenerek onaylanması ve avans ödemesinin hesabımıza geçmesiyle kesinleşir.",
+   "en": "The order is confirmed once this quotation is signed and stamped by the customer and the advance payment is received."
+  },
+  {
+   "id": "c04",
+   "on": 1,
+   "tr": "Ödeme koşulu: Sipariş onayında %50 avans, kalan %50 ürünler sevkiyata hazır olduğunda ve sevkiyattan önce ödenir.",
+   "en": "Payment terms: 50% advance with order confirmation, the remaining 50% when the goods are ready and before dispatch."
+  },
+  {
+   "id": "c05",
+   "on": 1,
+   "tr": "Döviz cinsinden verilen tekliflerde ödeme, ödeme günündeki T.C. Merkez Bankası döviz satış kuru üzerinden Türk Lirası olarak da yapılabilir.",
+   "en": "Quotations in foreign currency may also be paid in Turkish Lira at the Central Bank of Turkey selling rate on the payment date."
+  },
+  {
+   "id": "c06",
+   "on": 1,
+   "tr": "Üretim ve teslim süresi, sipariş onayı ve avansın alınmasından itibaren başlar. Belirtilen süreler iş günüdür.",
+   "en": "Production and delivery lead times start from order confirmation and receipt of the advance payment, and are stated in working days."
+  },
+  {
+   "id": "c07",
+   "on": 1,
+   "tr": "Ürünlerimiz %100 el işçiliği ile üretilir. Doğal beton yapısı gereği renk tonu, yüzey dokusu ve kılcal gözeneklerde küçük farklılıklar olabilir; bu durum ürünün karakteridir ve ayıp sayılmaz.",
+   "en": "Our products are 100% handmade. Due to the nature of concrete, slight variations in shade, surface texture and pores may occur; these are part of the product character and are not defects."
+  },
+  {
+   "id": "c08",
+   "on": 1,
+   "tr": "Ölçülerde ±%2 üretim toleransı geçerlidir.",
+   "en": "A production tolerance of ±2% applies to all dimensions."
+  },
+  {
+   "id": "c09",
+   "on": 1,
+   "tr": "Katalog ve ekran görüntüleri ile renk numuneleri, ışık ve ekran farkları nedeniyle gerçek üründen farklı görünebilir. Kesin renk onayı için numune talep edilebilir.",
+   "en": "Catalogue and on-screen images may differ from the actual product due to lighting and display differences. A physical sample may be requested for final colour approval."
+  },
+  {
+   "id": "c10",
+   "on": 1,
+   "tr": "Özel ölçü, özel renk ve özel tasarım siparişleri üretime alındıktan sonra iptal edilemez ve iade alınmaz.",
+   "en": "Custom size, colour and design orders cannot be cancelled or returned once production has started."
+  },
+  {
+   "id": "c11",
+   "on": 1,
+   "tr": "Aksi belirtilmedikçe teslim şekli fabrika/depo teslimidir (EXW İstanbul). Nakliye, sigorta ve indirme masrafları alıcıya aittir.",
+   "en": "Unless stated otherwise, delivery is ex-works (EXW Istanbul). Freight, insurance and unloading costs are borne by the buyer."
+  },
+  {
+   "id": "c12",
+   "on": 1,
+   "tr": "Ürünler teslim anında alıcı tarafından kontrol edilmelidir. Hasar varsa taşıyıcı ile tutanak tutulmalıdır; teslimden sonra yapılan kırık, çatlak ve çizik bildirimleri kabul edilmez.",
+   "en": "Goods must be inspected upon delivery. Any damage must be recorded with the carrier; claims for breakage, cracks or scratches after acceptance will not be accepted."
+  },
+  {
+   "id": "c13",
+   "on": 0,
+   "tr": "Teslimat adresinde indirme için gerekli vinç, forklift ve personel alıcı tarafından sağlanır. Teslimat noktası araç girişine uygun olmalıdır.",
+   "en": "Crane, forklift and labour needed for unloading at the delivery address are provided by the buyer. The site must be accessible for the delivery vehicle."
+  },
+  {
+   "id": "c14",
+   "on": 1,
+   "tr": "Montaj, yerleştirme, bitkilendirme, toprak ve drenaj malzemeleri teklifte ayrıca belirtilmedikçe fiyata dahil değildir.",
+   "en": "Installation, placement, planting, soil and drainage materials are not included unless stated in this quotation."
+  },
+  {
+   "id": "c15",
+   "on": 1,
+   "tr": "Ürünler üretim hatalarına karşı 2 (iki) yıl garantilidir. Hatalı kullanım, darbe, aşırı yük, kimyasal temizleyiciler ve bakım eksikliğinden doğan hasarlar garanti kapsamı dışındadır.",
+   "en": "Products carry a 2 (two) year warranty against manufacturing defects. Damage caused by misuse, impact, overloading, chemical cleaners or lack of maintenance is not covered."
+  },
+  {
+   "id": "c16",
+   "on": 0,
+   "tr": "Dış mekân ürünlerinin uzun ömürlü olması için yılda bir kez su itici (empreyne) uygulaması yapılması önerilir.",
+   "en": "For a long service life, an annual water-repellent (impregnation) treatment is recommended for outdoor products."
+  },
+  {
+   "id": "c17",
+   "on": 0,
+   "tr": "Bioethanol ateş çukurları yalnızca bioethanol yakıtla ve kullanım kılavuzuna uygun olarak kullanılmalıdır. Yakıt fiyata dahil değildir.",
+   "en": "Bioethanol fire pits must be used only with bioethanol fuel and in line with the user manual. Fuel is not included."
+  },
+  {
+   "id": "c18",
+   "on": 0,
+   "tr": "Sevkiyata hazır olduğu bildirilen ürünler 15 gün içinde teslim alınmalıdır. Bu sürenin aşılması halinde depolama ücreti ve sorumluluğu alıcıya aittir.",
+   "en": "Goods notified as ready must be collected within 15 days. After this period, storage costs and risk pass to the buyer."
+  },
+  {
+   "id": "c19",
+   "on": 0,
+   "tr": "Ödemelerde yaşanan gecikmeler, üretim ve teslim sürelerini aynı oranda öteler.",
+   "en": "Delays in payment extend production and delivery times accordingly."
+  },
+  {
+   "id": "c20",
+   "on": 1,
+   "tr": "Doğal afet, salgın, grev, savaş, enerji kesintisi ve resmi makam kararları gibi mücbir sebeplerde taraflar sorumlu tutulamaz; süreler bu durum kadar uzar.",
+   "en": "Neither party is liable for force majeure events such as natural disasters, epidemics, strikes, war, power outages or government decisions; time limits are extended accordingly."
+  },
+  {
+   "id": "c21",
+   "on": 0,
+   "tr": "Bedelin tamamı ödenene kadar ürünlerin mülkiyeti Kudici Prekast'ta kalır.",
+   "en": "Ownership of the goods remains with Kudici Prekast until full payment is received."
+  },
+  {
+   "id": "c22",
+   "on": 0,
+   "tr": "Müşteriye özel tasarım, kalıp ve çizimlerin hakları Kudici Prekast'a aittir. Özel kalıp bedeli ayrıca fiyatlandırılır.",
+   "en": "Rights to custom designs, moulds and drawings belong to Kudici Prekast. Custom mould costs are quoted separately."
+  },
+  {
+   "id": "c23",
+   "on": 0,
+   "tr": "Standart ambalaj fiyata dahildir. İhracat sevkiyatlarında ahşap kasa ve palet ayrıca fiyatlandırılır.",
+   "en": "Standard packaging is included. Wooden crates and pallets for export shipments are charged separately."
+  },
+  {
+   "id": "c24",
+   "on": 0,
+   "tr": "Yurt dışı sevkiyatlarda gümrük vergileri, ithalat masrafları ve varış ülkesi harçları alıcıya aittir. Teslim şekli Incoterms 2020 kurallarına göre belirtilmiştir.",
+   "en": "For export shipments, customs duties, import charges and destination fees are borne by the buyer. Delivery terms follow Incoterms 2020."
+  },
+  {
+   "id": "c25",
+   "on": 0,
+   "tr": "Numune talepleri ücretlidir; sipariş verilmesi halinde numune bedeli sipariş tutarından düşülür.",
+   "en": "Samples are chargeable; the sample cost is deducted from the order if an order is placed."
+  },
+  {
+   "id": "c26",
+   "on": 0,
+   "tr": "Teslim edilen ürünlerin proje alanındaki fotoğrafları, Kudici Prekast tarafından referans olarak kullanılabilir.",
+   "en": "Kudici Prekast may use photographs of the delivered products on site as references."
+  },
+  {
+   "id": "c27",
+   "on": 1,
+   "tr": "İşbu tekliften doğabilecek uyuşmazlıklarda İstanbul Mahkemeleri ve İcra Daireleri yetkilidir.",
+   "en": "Istanbul Courts and Enforcement Offices have jurisdiction over any disputes arising from this quotation."
+  }
+ ],
+ "show": {
+  "img": true,
+  "qr": true,
+  "bank": true,
+  "sig": true,
+  "words": true,
+  "disc": true,
+  "clauses": true,
+  "alt": false
+ }
+}

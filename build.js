@@ -32,5 +32,9 @@ electronHazirla();
 const S=f=>fs.readFileSync(R('src',f),'utf8');
 const imgs=JSON.parse(S('imgs.json'));
 const js=['data.js','auth.js','app1.js','app2.js','app3.js'].map(S).join('\n');
-const out=S('head.html')+'<script>'+S('qr.min.js')+'</script>\n<script>\nconst IMG='+JSON.stringify(imgs).replace(/</g,'\\u003c')+';\n'+js+'\n</script>\n</body>\n</html>\n';
+// src/ayarlar.json varsa: firma/banka ayarları olarak her cihaza bir kez yüklenir (AYAR_V değişince yeniden).
+const ayarTxt=fs.existsSync(R('src','ayarlar.json'))?JSON.stringify(JSON.parse(S('ayarlar.json'))):'null';
+const ayarV=require('crypto').createHash('sha1').update(ayarTxt).digest('hex').slice(0,12);
+const ayar='const AYAR='+ayarTxt.replace(/</g,'\\u003c')+',AYAR_V='+JSON.stringify(ayarV)+';\n';
+const out=S('head.html')+'<script>'+S('qr.min.js')+'</script>\n<script>\nconst IMG='+JSON.stringify(imgs).replace(/</g,'\\u003c')+';\n'+ayar+js+'\n</script>\n</body>\n</html>\n';
 fs.writeFileSync(R('app','index.html'),out);console.log('app/index.html hazır ('+Math.round(out.length/1024)+' KB)');

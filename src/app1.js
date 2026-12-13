@@ -85,7 +85,9 @@ async function del(col,id){
  if(ST.mode==='db'){const ref=ST.db.collection(col).doc(id);try{await queue(ref.path,()=>ref.delete())}catch(e){toast('Silinemedi ('+(e?.code||'hata')+')');throw e}}
 }
 function setSync(kind,text){const el=$('#sync');el.className=kind;el.querySelector('span').textContent=text;const t=$('#sync2');t.textContent=kind==='ok'?'Bulut ✓':kind==='loc'?'Yerel':'Bağlanıyor';}
-function startLocal(fallback){S=norm(lsGet(LKEY));ST.mode='local';ST.synced=true;setSync('loc',fallback?'Yerel mod: veriler bu cihazda':'Veriler bu cihazda kayıtlı');route()}
+function startLocal(fallback){S=norm(lsGet(LKEY));ST.mode='local';ST.synced=true;
+ // src/ayarlar.json'daki firma/banka ayarları: her cihazda, yeni sürümü ilk görüldüğünde bir kez yüklenir.
+ if(typeof AYAR!=='undefined'&&AYAR&&lsGet('kudici_ayar_v')!==AYAR_V){S.settings=clone(AYAR);persist();lsSet('kudici_ayar_v',AYAR_V)}setSync('loc',fallback?'Yerel mod: veriler bu cihazda':'Veriler bu cihazda kayıtlı');route()}
 const SBCFG=window.KUDICI_SB&&window.KUDICI_SB.url&&window.supabase?window.KUDICI_SB:null;
 const SBMAIL='@kudici-teklif.app';let SB=null,QOWN={},POLL=null;
 async function sbLoad(){const all=[];for(let f=0;;f+=1000){const {data,error}=await SB.from('docs').select('col,id,data,owner').range(f,f+999);if(error)throw error;all.push(...data);if(data.length<1000)break}
