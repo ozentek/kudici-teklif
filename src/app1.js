@@ -97,7 +97,10 @@ async function sbLoad(){const all=[];for(let f=0;;f+=1000){const {data,error}=aw
 async function sbAfterLogin(){const {data:{user}}=await SB.auth.getUser();if(!user)return false;
  const {data:pr}=await SB.from('profiles').select('id,username,name,role,active').eq('id',user.id).maybeSingle();
  if(!pr||pr.active===false){await SB.auth.signOut();return false}
- SES={u:pr.username,name:pr.name,role:pr.role,id:pr.id};await sbLoad();setSync('ok','Ortak veritabanı bağlı');
+ SES={u:pr.username,name:pr.name,role:pr.role,id:pr.id};await sbLoad();
+ // Ortak veritabanında henüz ayar yoksa (ilk kurulum) firma/banka ayarlarını src/ayarlar.json'dan yükle.
+ if(!S.settings&&pr.role==='admin'&&typeof AYAR!=='undefined'&&AYAR){const {error}=await SB.from('docs').upsert({col:'app',id:'settings',data:AYAR});if(!error)S.settings=clone(AYAR)}
+ setSync('ok','Ortak veritabanı bağlı');
  clearInterval(POLL);POLL=setInterval(sbPoll,30000);return true}
 async function sbPoll(){if(document.hidden||!SES||ST.mode!=='sb')return;try{await sbLoad();remote('all')}catch{}}
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)sbPoll()});
