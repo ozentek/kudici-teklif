@@ -57,22 +57,23 @@ function words(v,cur,l){v=Math.max(0,v||0);const i=Math.floor(v+1e-9),c=Math.rou
 // ---------- Depolama (bulut db / yerel) ----------
 const LKEY='kudici_teklif_v1',CKEY='kudici_cache_v1';
 let S={settings:null,users:null,products:{},customers:{},quotes:{}};
+// mode: init | local (bu cihaz) | gs (ortak Google tablosu) | connecting/db (Claude bulutu)
 const ST={mode:'init',db:null,synced:false,wait:new Set(['products','customers','quotes','settings','users']),dl:null,desk:null};
 const lsGet=k=>{try{return JSON.parse(localStorage.getItem(k)||'null')}catch{return null}};
 const lsSet=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
 const norm=o=>({settings:o?.settings||null,users:o?.users||null,products:o?.products||{},customers:o?.customers||{},quotes:o?.quotes||{}});
-let persistT;function persist(){if(ST.mode==='sb')return;clearTimeout(persistT);persistT=setTimeout(()=>lsSet(ST.mode==='db'?CKEY:LKEY,S),300)}
+let persistT;function persist(){if(ST.mode==='gs'){clearTimeout(persistT);persistT=setTimeout(()=>{if(SES)lsSet(GCACHE,{S,own:QOWN,rev:GREV,me:SES})},300);return}clearTimeout(persistT);persistT=setTimeout(()=>lsSet(ST.mode==='db'?CKEY:LKEY,S),300)}
 const WQ={};
 function queue(k,fn){const p=(WQ[k]||Promise.resolve()).then(fn,fn);WQ[k]=p.catch(()=>{});return p}
-function canWrite(){if(ST.mode==='db'&&!ST.synced){toast('Bulut verileri henüz yükleniyor. Birkaç saniye sonra tekrar deneyin.');return false}return ST.mode==='db'||ST.mode==='local'||(ST.mode==='sb'&&!!SES)}
+function canWrite(){if(ST.mode==='db'&&!ST.synced){toast('Bulut verileri henüz yükleniyor. Birkaç saniye sonra tekrar deneyin.');return false}return ST.mode==='db'||ST.mode==='local'||(ST.mode==='gs'&&!!SES)}
 async function put(col,id,obj){
  if(!canWrite())throw new Error('notready');
  obj=clone(obj);
  const one={settings:'app/settings',users:'app/users'}[col];
  if(one)S[col]=obj;else S[col][id]=obj;
  persist();
- if(ST.mode==='sb'){const [c,i]=one?one.split('/'):[col,id];const {error}=await SB.from('docs').upsert({col:c,id:i,data:obj});
-  if(error){toast('Kaydedilemedi: '+(error.message||'bağlantı hatası'));throw error}return}
+ if(ST.mode==='gs'){try{const j=await queue(col+'/'+id,()=>gs('put',{col,id,data:obj,ozet:gsOzet(col,obj)}));if(j.rev===GREV+1)GREV=j.rev}
+  catch(e){toast('Kaydedilemedi: '+e.message,{ms:6000});gsLoad(true).then(()=>remote('all')).catch(()=>{});throw e}return}
  if(ST.mode==='db'){const ref=one?ST.db.doc(one):ST.db.collection(col).doc(id);
   try{await queue(ref.path,()=>ref.set(obj))}catch(e){
    if(e?.code==='unavailable'){await sleep(600+Math.random()*900);try{await ref.set(obj);return}catch(e2){e=e2}}
@@ -81,34 +82,59 @@ async function put(col,id,obj){
 async function del(col,id){
  if(!canWrite())throw new Error('notready');
  delete S[col][id];persist();
- if(ST.mode==='sb'){const {error}=await SB.from('docs').delete().eq('col',col).eq('id',id);if(error){toast('Silinemedi: '+error.message);throw error}return}
+ if(ST.mode==='gs'){try{const j=await queue(col+'/'+id,()=>gs('del',{col,id}));if(j.rev===GREV+1)GREV=j.rev}
+  catch(e){toast('Silinemedi: '+e.message,{ms:6000});gsLoad(true).then(()=>remote('all')).catch(()=>{});throw e}return}
  if(ST.mode==='db'){const ref=ST.db.collection(col).doc(id);try{await queue(ref.path,()=>ref.delete())}catch(e){toast('Silinemedi ('+(e?.code||'hata')+')');throw e}}
 }
 function setSync(kind,text){const el=$('#sync');el.className=kind;el.querySelector('span').textContent=text;const t=$('#sync2');t.textContent=kind==='ok'?'Bulut ✓':kind==='loc'?'Yerel':'Bağlanıyor';}
 function startLocal(fallback){S=norm(lsGet(LKEY));ST.mode='local';ST.synced=true;
  // src/ayarlar.json'daki firma/banka ayarları: her cihazda, yeni sürümü ilk görüldüğünde bir kez yüklenir.
  if(typeof AYAR!=='undefined'&&AYAR&&lsGet('kudici_ayar_v')!==AYAR_V){S.settings=clone(AYAR);persist();lsSet('kudici_ayar_v',AYAR_V)}setSync('loc',fallback?'Yerel mod: veriler bu cihazda':'Veriler bu cihazda kayıtlı');route()}
-const SBCFG=window.KUDICI_SB&&window.KUDICI_SB.url&&window.supabase?window.KUDICI_SB:null;
-const SBMAIL='@kudici-teklif.app';let SB=null,QOWN={},POLL=null;
-async function sbLoad(){const all=[];for(let f=0;;f+=1000){const {data,error}=await SB.from('docs').select('col,id,data,owner').range(f,f+999);if(error)throw error;all.push(...data);if(data.length<1000)break}
- const n={settings:null,users:null,products:{},customers:{},quotes:{}},own={};
- for(const r of all){if(r.col==='app'&&r.id==='settings')n.settings=r.data;else if(['products','customers','quotes'].includes(r.col)){n[r.col][r.id]=r.data;if(r.col==='quotes')own[r.id]=r.owner}}
- const {data:pr}=await SB.from('profiles').select('id,username,name,role,active');n.profiles=pr||[];S=n;QOWN=own}
-async function sbAfterLogin(){const {data:{user}}=await SB.auth.getUser();if(!user)return false;
- const {data:pr}=await SB.from('profiles').select('id,username,name,role,active').eq('id',user.id).maybeSingle();
- if(!pr||pr.active===false){await SB.auth.signOut();return false}
- SES={u:pr.username,name:pr.name,role:pr.role,id:pr.id};await sbLoad();
- // Ortak veritabanında henüz ayar yoksa (ilk kurulum) firma/banka ayarlarını src/ayarlar.json'dan yükle.
- if(!S.settings&&pr.role==='admin'&&typeof AYAR!=='undefined'&&AYAR){const {error}=await SB.from('docs').upsert({col:'app',id:'settings',data:AYAR});if(!error)S.settings=clone(AYAR)}
- setSync('ok','Ortak veritabanı bağlı');
- clearInterval(POLL);POLL=setInterval(sbPoll,30000);return true}
-async function sbPoll(){if(document.hidden||!SES||ST.mode!=='sb')return;try{await sbLoad();remote('all')}catch{}}
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)sbPoll()});
-const ownerName=qid=>{const p=(S.profiles||[]).find(x=>x.id===QOWN[qid]);return p?(p.name||p.username):''};
+// ---------- Ortak veritabanı: Google Tablolar (google/Kod.gs) ----------
+const GSCFG=window.KUDICI_GS&&window.KUDICI_GS.url?window.KUDICI_GS:null;
+const GTOK='kudici_gs_token',GCACHE='kudici_gs_cache';let QOWN={},POLL=null,GREV=0;
+async function gs(a,p={}){let r;
+ try{r=await fetch(GSCFG.url,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({a,t:lsGet(GTOK),...p}),redirect:'follow'})}
+ catch{throw new Error('Sunucuya ulaşılamadı. İnternet bağlantınızı kontrol edin.')}
+ let j;try{j=await r.json()}catch{throw new Error('Sunucudan geçersiz yanıt geldi ('+r.status+'). Google dağıtım ayarlarını kontrol edin.')}
+ if(!j.ok){const e=new Error(j.err||'Sunucu hatası');e.code=j.code;if(j.code==='auth'&&a!=='login'&&SES)gsKicked(j.err);throw e}return j}
+function gsKicked(msg){clearInterval(POLL);try{localStorage.removeItem(GTOK);localStorage.removeItem(GCACHE)}catch{}SES=null;ED=null;GREV=0;QOWN={};
+ S={settings:null,users:null,products:{},customers:{},quotes:{}};setSync('','Giriş bekleniyor');route();if(msg)toast(msg,{ms:6000})}
+function gsApply(j){if(j.me&&SES){SES={...SES,...j.me}}
+ if(j.users)S.profiles=j.users;if(j.same)return false;GREV=j.rev;const d=j.data||{};
+ S={settings:d.settings||null,users:null,products:d.products||{},customers:d.customers||{},quotes:d.quotes||{},profiles:j.users||S.profiles||[]};QOWN=d.owners||{};persist();return true}
+async function gsLoad(force){return gsApply(await gs('load',{rev:force?0:GREV}))}
+async function gsAfterLogin(me){if(me)SES={...me};const j=await gs('load',{rev:0});SES={...(SES||{}),...j.me};gsApply(j);
+ // İlk kurulum: ortak tabloda henüz ayar yoksa firma/banka ayarlarını src/ayarlar.json'dan yükle.
+ if(!S.settings&&SES.role==='admin'&&typeof AYAR!=='undefined'&&AYAR){try{await put('settings','settings',AYAR)}catch{}}
+ setSync('ok','Ortak tablo bağlı (Google)');clearInterval(POLL);POLL=setInterval(gsPoll,45000);setTimeout(gsMigrate,800);return true}
+async function gsPoll(){if(document.hidden||!SES||ST.mode!=='gs')return;try{if(await gsLoad(false))remote('all');else if(curView()==='ayarlar'&&!SD.dirty&&!$('.mb'))remote('users');setSync('ok','Ortak tablo bağlı (Google)')}catch(e){if(e.code!=='auth')setSync('','Bağlantı bekleniyor…')}}
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)gsPoll()});
+const ownerName=qid=>{const u=QOWN[qid];if(!u)return'';const p=(S.profiles||[]).find(x=>x.u===u);return p?(p.name||p.u):u};
+const can=k=>!!SES&&(SES.role==='admin'||(ST.mode==='gs'?!!SES.perms?.[k]:k==='cust'));
+// Teklifi değiştirebilir mi: yönetici, hazırlayan ya da "başkalarının tekliflerini değiştirebilir" izni olan.
+const canEditQ=q=>ST.mode!=='gs'||!S.quotes[q.id]||SES?.role==='admin'||QOWN[q.id]===SES?.u||can('editAll');
+const canDelQ=q=>ST.mode!=='gs'||SES?.role==='admin'||can('del')&&(QOWN[q.id]===SES?.u||can('editAll'));
+const gsOzet=(col,obj)=>col==='quotes'?{total:r2(calc(obj).total)}:undefined;
+async function gsPutMany(items,onStep){let n=0;const errs=[];for(let i=0;i<items.length;i+=25){const part=items.slice(i,i+25);
+  const j=await gs('putMany',{items:part.map(x=>({...x,ozet:gsOzet(x.col,x.data)}))});n+=j.n;errs.push(...(j.errors||[]));onStep&&onStep(n)}
+ await gsLoad(true);return {n,errs}}
+// Bu cihazda daha önce yerel modda hazırlanmış teklif/müşteri varsa ortak tabloya aktarmayı öner (bir kez).
+async function gsMigrate(){const L=lsGet(LKEY);if(!SES||!L||lsGet('kudici_gs_aktarildi'))return;
+ const items=[];for(const col of ['quotes','customers'])for(const [id,o] of Object.entries(L[col]||{}))if(!S[col][id])items.push({col,id,data:o});
+ if(SES.role==='admin')for(const [id,o] of Object.entries(L.products||{}))if(!S.products[id])items.push({col:'products',id,data:o});
+ if(!items.length){lsSet('kudici_gs_aktarildi',true);return}
+ const nq=items.filter(x=>x.col==='quotes').length,nc=items.filter(x=>x.col==='customers').length;
+ if(!await ask('Bu cihazdaki kayıtlar aktarılsın mı?',`Bu cihazda daha önce hazırlanmış ${nq} teklif ve ${nc} müşteri var. Ortak tabloya aktarılırsa herkes görebilir. Aktarılmazsa bu cihazda saklanmaya devam eder; sonra Ayarlar > Yedekleme ile de aktarabilirsiniz.`,'Aktar'))return;
+ try{const r=await gsPutMany(items,n=>toast(n+' kayıt aktarıldı…',{ms:1500}));lsSet('kudici_gs_aktarildi',true);renderView();toast(r.n+' kayıt ortak tabloya aktarıldı'+(r.errs.length?' ('+r.errs.length+' kayıt yetki nedeniyle aktarılamadı)':''),{ms:6000})}catch(e){toast('Aktarım yarıda kaldı: '+e.message,{ms:6000})}}
 async function initStore(){
- if(SBCFG){SB=supabase.createClient(SBCFG.url,SBCFG.key,{auth:{persistSession:true,autoRefreshToken:true,storageKey:'kudici-sb'}});SES=null;setSync('','Sunucuya bağlanıyor…');
-  try{const {data}=await SB.auth.getSession();if(data.session&&!await sbAfterLogin())SES=null}catch(e){toast('Sunucuya bağlanılamadı. İnternet bağlantınızı kontrol edin.')}
-  ST.mode='sb';ST.synced=true;if(!SES)setSync('','Giriş bekleniyor');route();return}
+ if(GSCFG){ST.mode='gs';ST.synced=true;SES=null;
+  const c=lsGet(GCACHE);
+  if(lsGet(GTOK)&&c&&c.me){S=norm(c.S);S.profiles=c.S?.profiles||[];QOWN=c.own||{};GREV=c.rev||0;SES={...c.me};setSync('','Sunucuya bağlanıyor…');route()}
+  else setSync('','Giriş bekleniyor');
+  if(lsGet(GTOK)){try{await gsAfterLogin(null);route()}
+   catch(e){if(e.code!=='auth'){toast(e.message,{ms:6000});setSync('','Bağlantı bekleniyor…');clearInterval(POLL);POLL=setInterval(gsPoll,45000)}}}
+  if(!SES)route();return}
  const hasC=typeof window.claude==='object'&&window.claude&&typeof window.claude.use==='function';
  if(!hasC){startLocal(false);return}
  const cache=lsGet(CKEY);if(cache)S=norm(cache);

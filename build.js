@@ -36,10 +36,9 @@ const js=['data.js','auth.js','app1.js','app2.js','app3.js'].map(S).join('\n');
 const ayarTxt=fs.existsSync(R('src','ayarlar.json'))?JSON.stringify(JSON.parse(S('ayarlar.json'))):'null';
 const ayarV=require('crypto').createHash('sha1').update(ayarTxt).digest('hex').slice(0,12);
 const ayar='const AYAR='+ayarTxt.replace(/</g,'\\u003c')+',AYAR_V='+JSON.stringify(ayarV)+';\n';
-// src/sunucu.json doluysa: ortak veritabanı (Supabase). Tüm cihazlar aynı verileri görür.
-const sb=fs.existsSync(R('src','sunucu.json'))?JSON.parse(S('sunucu.json')):{};
-const sbLib=R('node_modules','@supabase','supabase-js','dist','umd','supabase.js');
-if(fs.existsSync(sbLib))fs.copyFileSync(sbLib,R('app','supabase.js'));
-const sbTag=sb.url&&sb.key?'<script src="supabase.js"></script>\n<script>window.KUDICI_SB='+JSON.stringify({url:sb.url,key:sb.key})+';</script>\n':'';
-const out=S('head.html')+sbTag+'<script>'+S('qr.min.js')+'</script>\n<script>\nconst IMG='+JSON.stringify(imgs).replace(/</g,'\\u003c')+';\n'+ayar+js+'\n</script>\n</body>\n</html>\n';
+// src/sunucu.json'da "url" doluysa: ortak Google tablosu (google/Kod.gs). Tüm cihazlar aynı verileri görür.
+const gsc=fs.existsSync(R('src','sunucu.json'))?JSON.parse(S('sunucu.json')):{};
+const gsUrl=process.env.KUDICI_GS_URL||gsc.url;
+const gsTag=gsUrl?'<script>window.KUDICI_GS='+JSON.stringify({url:gsUrl,site:gsc.site||''}).replace(/</g,'\\u003c')+';</script>\n':'';
+const out=S('head.html')+gsTag+'<script>'+S('qr.min.js')+'</script>\n<script>\nconst IMG='+JSON.stringify(imgs).replace(/</g,'\\u003c')+';\n'+ayar+js+'\n</script>\n</body>\n</html>\n';
 fs.writeFileSync(R('app','index.html'),out);console.log('app/index.html hazır ('+Math.round(out.length/1024)+' KB)');
